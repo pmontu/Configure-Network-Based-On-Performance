@@ -11,7 +11,7 @@ engine = create_engine(DATABASE_URL, echo=False)
 
 SCHEMA = "Table: network_performance; Columns: id, timestamp, latency, bandwidth, packet_loss. Baseline: latency 0-22 ms, bandwidth 99-105 Mbps, packet_loss 0-0.2%."
 BASELINE = {
-    "latency": {"min": 0, "max": 22},
+    "latency": {"min": 0, "max": 20},
     "bandwidth": {"min": 99, "max": 105},
     "packet_loss": {"min": 0, "max": 0.2},
 }
@@ -64,7 +64,8 @@ class BaselineAnalysisAgent(Agent):
     ) -> str:
         data_summary = df.to_dict(orient="records")
         system_message = (
-            f"You are a network analysis expert. Given the following schema and baseline: {schema} "
+            f"You are a network analysis expert. Given the following schema: {schema} "
+            f"and baseline thresholds: {baseline}. "
             "Compare the provided data with the baseline and answer the user's prompt. "
             "If any metric is outside the baseline, specify which rows and metrics are abnormal. "
             "Otherwise, state that all data is normal."
